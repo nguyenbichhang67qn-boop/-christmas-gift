@@ -1,0 +1,1480 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap');
+
+/* =========================================
+   1. CÀI ĐẶT CHUNG
+========================================= */
+
+:root {
+    --navy: #071426;
+    --navy-light: #102743;
+    --gold: #e8c77b;
+    --gold-light: #fff0bd;
+    --white: #f7f5f0;
+    --red: #b52c3c;
+    --blue-light: #bceaff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Quicksand', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow: hidden;
+}
+
+button {
+    font-family: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* =========================================
+   2. TUYẾT RƠI TOÀN MÀN HÌNH
+========================================= */
+
+#background {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    pointer-events: none;
+}
+
+/* =========================================
+   3. CHUYỂN ĐỔI MÀN HÌNH
+========================================= */
+
+.screen {
+    position: fixed;
+    inset: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    visibility: hidden;
+    opacity: 0;
+
+    transform: scale(1.025);
+
+    transition:
+        opacity 1s ease,
+        transform 1s ease,
+        visibility 1s;
+
+    overflow: hidden;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 40%,
+            #183a5b 0%,
+            transparent 55%
+        ),
+        linear-gradient(
+            145deg,
+            #061020,
+            #102c48 55%,
+            #071426
+        );
+}
+
+.screen.active {
+    visibility: visible;
+    opacity: 1;
+    transform: scale(1);
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================================
+   4. MÀN HÌNH ĐĂNG NHẬP
+========================================= */
+
+#login {
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(40, 91, 128, .35),
+            transparent 60%
+        ),
+        linear-gradient(
+            145deg,
+            #061020,
+            #102c48 55%,
+            #071426
+        );
+}
+
+.login-card {
+    position: relative;
+
+    width: min(420px, calc(100vw - 36px));
+
+    padding: 38px 34px 25px;
+
+    border: 1px solid rgba(232, 199, 123, .45);
+    border-radius: 25px;
+
+    text-align: center;
+
+    background: rgba(7, 20, 38, .82);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 0 40px rgba(64, 148, 211, .17),
+        0 25px 90px rgba(0, 0, 0, .5),
+        inset 0 0 30px rgba(255, 255, 255, .025);
+
+    animation: cardAppear 1.2s ease both;
+
+    z-index: 2;
+}
+
+@keyframes cardAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) scale(.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Ánh sáng viền khung */
+
+.login-glow {
+    position: absolute;
+    inset: -2px;
+
+    border-radius: 27px;
+
+    pointer-events: none;
+
+    background: linear-gradient(
+        120deg,
+        transparent,
+        rgba(232, 199, 123, .16),
+        transparent
+    );
+
+    opacity: .8;
+
+    animation: loginGlow 5s ease-in-out infinite;
+}
+
+@keyframes loginGlow {
+    0%, 100% {
+        opacity: .3;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+/* Ảnh đại diện */
+
+.avatar-wrap {
+    position: relative;
+
+    width: 104px;
+    height: 104px;
+
+    margin: 0 auto 20px;
+
+    border-radius: 50%;
+    padding: 4px;
+
+    background: linear-gradient(
+        135deg,
+        #fff0b9,
+        #b78a43,
+        #fff0b9
+    );
+
+    box-shadow:
+        0 0 28px rgba(232, 199, 123, .35),
+        0 0 55px rgba(232, 199, 123, .12);
+
+    animation: avatarGlow 4s ease-in-out infinite;
+}
+
+@keyframes avatarGlow {
+    0%, 100% {
+        box-shadow: 0 0 20px rgba(232, 199, 123, .25);
+    }
+
+    50% {
+        box-shadow: 0 0 38px rgba(232, 199, 123, .55);
+    }
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+
+    border-radius: 50%;
+
+    object-fit: cover;
+
+    border: 3px solid #10243a;
+}
+
+/* Chữ */
+
+.eyebrow {
+    color: var(--gold);
+
+    font-size: 10px;
+    letter-spacing: 3px;
+
+    font-weight: 700;
+}
+
+.login-card h1,
+.greeting-card h1,
+.album-header h1 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+}
+
+.login-card h1 {
+    font-size: 35px;
+
+    margin: 8px 0;
+
+    color: #fff5d9;
+
+    text-shadow: 0 0 20px rgba(255, 230, 180, .15);
+}
+
+.login-description {
+    color: #b5c6d8;
+
+    font-size: 13px;
+
+    margin-bottom: 22px;
+}
+
+/* =========================================
+   5. DẤU CHẤM MẬT KHẨU
+========================================= */
+
+.password-dots {
+    display: flex;
+    justify-content: center;
+
+    gap: 15px;
+
+    margin: 0 0 23px;
+}
+
+.password-dots span {
+    width: 12px;
+    height: 12px;
+
+    border: 1px solid var(--gold);
+    border-radius: 50%;
+
+    transition: .25s;
+}
+
+.password-dots span.filled {
+    background: var(--gold);
+
+    box-shadow:
+        0 0 12px var(--gold),
+        0 0 20px rgba(232, 199, 123, .4);
+
+    transform: scale(1.12);
+}
+
+/* =========================================
+   6. BÀN PHÍM
+========================================= */
+
+.keypad {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 10px;
+
+    max-width: 260px;
+
+    margin: auto;
+}
+
+.keypad button {
+    height: 43px;
+
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, .055);
+
+    color: white;
+
+    font-size: 16px;
+
+    transition: .2s;
+}
+
+.keypad button:hover {
+    background: rgba(232, 199, 123, .2);
+
+    border-color: var(--gold);
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 0 15px rgba(232, 199, 123, .12);
+}
+
+.keypad button:active {
+    transform: scale(.92);
+}
+
+/* =========================================
+   7. NÚT MỞ QUÀ
+========================================= */
+
+.primary-button {
+    position: relative;
+
+    padding: 13px 27px;
+
+    border: 1px solid rgba(255, 231, 173, .8);
+    border-radius: 30px;
+
+    background: linear-gradient(
+        135deg,
+        #e9d19b,
+        #b78a48
+    );
+
+    color: #1a2634;
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    box-shadow:
+        0 5px 25px rgba(218, 176, 95, .2);
+
+    transition: .3s;
+
+    overflow: hidden;
+}
+
+.primary-button::before {
+    content: "";
+
+    position: absolute;
+
+    top: 0;
+    left: -100%;
+
+    width: 60%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, .35),
+        transparent
+    );
+
+    transform: skewX(-20deg);
+
+    transition: .6s;
+}
+
+.primary-button:hover::before {
+    left: 150%;
+}
+
+.primary-button:hover {
+    transform: translateY(-3px);
+
+    box-shadow:
+        0 8px 35px rgba(232, 199, 123, .42);
+
+    filter: brightness(1.08);
+}
+
+.primary-button:active {
+    transform: scale(.96);
+}
+
+#unlock {
+    margin-top: 2px;
+}
+
+/* Thông báo mật khẩu */
+
+.error {
+    min-height: 20px;
+
+    color: #ff8290;
+
+    font-size: 12px;
+
+    margin-top: 9px;
+}
+
+.shake {
+    animation: shake .4s ease;
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    20%, 60% {
+        transform: translateX(-8px);
+    }
+
+    40%, 80% {
+        transform: translateX(8px);
+    }
+}
+
+.login-footer {
+    margin-top: 22px;
+
+    color: #8094a9;
+
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   8. NGƯỜI TUYẾT TRANG TRÍ
+========================================= */
+
+.snowman-decoration {
+    position: absolute;
+
+    right: -42px;
+    top: 22px;
+
+    width: 85px;
+    height: 125px;
+
+    transform: rotate(8deg);
+
+    z-index: 3;
+
+    animation: snowmanWave 3s ease-in-out infinite;
+}
+
+@keyframes snowmanWave {
+    0%, 100% {
+        transform: rotate(8deg) translateY(0);
+    }
+
+    50% {
+        transform: rotate(3deg) translateY(-5px);
+    }
+}
+
+/* Đầu */
+
+.snowman-head {
+    position: absolute;
+
+    width: 43px;
+    height: 43px;
+
+    top: 22px;
+    left: 21px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #fff,
+        #c9e5f4
+    );
+
+    box-shadow:
+        inset -5px -5px 8px #9ab6ca,
+        0 0 12px #bfeaff;
+}
+
+/* Thân */
+
+.snowman-body {
+    position: absolute;
+
+    width: 61px;
+    height: 61px;
+
+    top: 57px;
+    left: 12px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(
+        135deg,
+        #fff,
+        #b9d7e8
+    );
+
+    box-shadow:
+        inset -7px -7px 10px #93b5c9,
+        0 0 12px rgba(190, 230, 255, .25);
+}
+
+/* Mũ Noel */
+
+.snowman-hat {
+    position: absolute;
+
+    top: 8px;
+    left: 25px;
+
+    width: 35px;
+    height: 18px;
+
+    background: #b52c3c;
+
+    border-radius: 5px 5px 0 0;
+
+    z-index: 2;
+
+    transform: rotate(-8deg);
+}
+
+.snowman-hat::after {
+    content: "";
+
+    position: absolute;
+
+    width: 44px;
+    height: 6px;
+
+    background: white;
+
+    bottom: -4px;
+    left: -5px;
+
+    border-radius: 5px;
+}
+
+/* Mắt */
+
+.snowman-head .eye {
+    position: absolute;
+
+    width: 4px;
+    height: 5px;
+
+    top: 14px;
+
+    border-radius: 50%;
+
+    background: #203448;
+}
+
+.snowman-head .left {
+    left: 12px;
+}
+
+.snowman-head .right {
+    right: 12px;
+}
+
+/* Mũi */
+
+.snowman-head .nose {
+    position: absolute;
+
+    left: 20px;
+    top: 20px;
+
+    width: 0;
+    height: 0;
+
+    border-top: 4px solid transparent;
+    border-bottom: 4px solid transparent;
+    border-left: 14px solid #e78a36;
+}
+
+/* Miệng */
+
+.snowman-head .smile {
+    position: absolute;
+
+    top: 25px;
+    left: 17px;
+
+    color: #25384a;
+
+    font-size: 13px;
+}
+
+/* Khăn quàng */
+
+.snowman-scarf {
+    position: absolute;
+
+    top: 57px;
+    left: 16px;
+
+    width: 53px;
+    height: 10px;
+
+    background: #c42f43;
+
+    border-radius: 5px;
+
+    z-index: 2;
+}
+
+/* Cúc áo */
+
+.button-dot {
+    position: absolute;
+
+    left: 29px;
+
+    width: 5px;
+    height: 5px;
+
+    background: #253b52;
+
+    border-radius: 50%;
+}
+
+.button-dot.one {
+    top: 23px;
+}
+
+.button-dot.two {
+    top: 35px;
+}
+
+.button-dot.three {
+    top: 47px;
+}
+
+/* =========================================
+   9. CẢNH ÁNH SÁNG HỘI TỤ
+========================================= */
+
+#christmas {
+    background:
+        radial-gradient(
+            ellipse at 50% 60%,
+            #1c4263,
+            transparent 60%
+        ),
+        linear-gradient(
+            #030b18,
+            #0b2038
+        );
+}
+
+#sceneCanvas {
+    position: absolute;
+
+    inset: 0;
+
+    width: 100%;
+    height: 100%;
+
+    z-index: 1;
+}
+
+/* Tiêu đề cảnh */
+
+.scene-heading {
+    position: absolute;
+
+    top: 7%;
+
+    width: 100%;
+
+    text-align: center;
+
+    pointer-events: none;
+
+    z-index: 2;
+}
+
+.scene-heading p {
+    font-size: 10px;
+
+    letter-spacing: 5px;
+
+    color: var(--gold);
+}
+
+.scene-heading h1 {
+    font-family: 'Playfair Display', serif;
+
+    font-size: clamp(32px, 5vw, 60px);
+
+    font-weight: 400;
+
+    margin: 10px;
+
+    color: #fff2d3;
+
+    text-shadow:
+        0 0 20px rgba(255, 215, 140, .35),
+        0 0 45px rgba(255, 215, 140, .15);
+}
+
+.scene-heading span {
+    font-size: 12px;
+
+    color: #a8bed2;
+}
+
+/* Nút tiếp tục */
+
+.scene-bottom {
+    position: absolute;
+
+    bottom: 6%;
+
+    text-align: center;
+
+    z-index: 3;
+}
+
+.scene-bottom p {
+    margin-bottom: 15px;
+
+    font-size: 12px;
+
+    letter-spacing: 2px;
+
+    color: #c4d4e4;
+}
+
+.scene-bottom button {
+    animation: buttonReveal 1s 5s both;
+}
+
+@keyframes buttonReveal {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   10. THIỆP GIÁNG SINH
+========================================= */
+
+#greeting {
+    background:
+        radial-gradient(
+            ellipse at center,
+            rgba(38, 75, 107, .7),
+            transparent 70%
+        ),
+        linear-gradient(
+            135deg,
+            #061326,
+            #163753,
+            #071426
+        );
+
+    overflow-y: auto;
+
+    padding: 35px 12px;
+}
+
+/* Ánh sáng trang trí */
+
+.greeting-stars {
+    position: fixed;
+
+    top: 8%;
+
+    color: var(--gold);
+
+    font-size: 24px;
+
+    letter-spacing: 20px;
+
+    animation: starGlow 2s infinite alternate;
+
+    pointer-events: none;
+}
+
+@keyframes starGlow {
+    from {
+        opacity: .4;
+        text-shadow: 0 0 5px gold;
+    }
+
+    to {
+        opacity: 1;
+        text-shadow: 0 0 25px gold;
+    }
+}
+
+/* Khung thiệp */
+
+.greeting-card {
+    position: relative;
+
+    width: min(650px, calc(100vw - 34px));
+
+    padding: 55px 35px;
+
+    border: 1px solid rgba(232, 199, 123, .55);
+
+    border-radius: 5px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        145deg,
+        rgba(14, 37, 61, .96),
+        rgba(5, 18, 34, .96)
+    );
+
+    box-shadow:
+        0 0 70px rgba(218, 176, 95, .13),
+        0 20px 80px rgba(0, 0, 0, .3),
+        inset 0 0 30px rgba(255, 255, 255, .02);
+
+    animation: cardAppear 1.2s both;
+
+    max-height: 88vh;
+
+    overflow-y: auto;
+
+    scrollbar-width: thin;
+    scrollbar-color: #b78a48 transparent;
+}
+
+/* Thanh cuộn */
+
+.greeting-card::-webkit-scrollbar {
+    width: 5px;
+}
+
+.greeting-card::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.greeting-card::-webkit-scrollbar-thumb {
+    background: #b78a48;
+    border-radius: 10px;
+}
+
+/* Hoa tuyết góc thiệp */
+
+.card-decoration {
+    position: absolute;
+
+    right: 20px;
+    top: 15px;
+
+    color: var(--gold);
+
+    font-size: 28px;
+
+    animation: starGlow 2s infinite alternate;
+}
+
+/* Tiêu đề thiệp */
+
+.greeting-card h1 {
+    font-size: clamp(35px, 6vw, 60px);
+
+    color: #ffe9b6;
+
+    margin: 18px 0;
+
+    text-shadow:
+        0 0 25px rgba(255, 222, 155, .2);
+}
+
+/* Đường vàng */
+
+.gold-line {
+    width: 80px;
+    height: 1px;
+
+    background: var(--gold);
+
+    margin: 25px auto;
+
+    box-shadow: 0 0 10px rgba(232, 199, 123, .5);
+}
+
+/* Nội dung lời chúc */
+
+.greeting-message {
+    max-width: 470px;
+
+    margin: auto;
+
+    line-height: 1.9;
+
+    text-align: left;
+
+    font-size: 13px;
+
+    color: #d1dbe5;
+}
+
+.greeting-message p {
+    margin-bottom: 15px;
+}
+
+/* Đoạn xin lỗi */
+
+.greeting-message .apology {
+    padding: 15px;
+
+    border-left: 2px solid #e8c77b;
+
+    background: rgba(232, 199, 123, .07);
+
+    color: #ffe8c1;
+
+    border-radius: 0 10px 10px 0;
+
+    box-shadow:
+        0 0 20px rgba(232, 199, 123, .04);
+}
+
+/* Chữ ký */
+
+.greeting-signature {
+    margin: 25px 0;
+
+    color: var(--gold);
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 22px;
+}
+
+.greeting-signature span {
+    color: #e45a6c;
+
+    display: inline-block;
+
+    animation: heartBeat 1.4s infinite;
+}
+
+@keyframes heartBeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.25);
+    }
+}
+
+/* =========================================
+   11. ALBUM KỶ NIỆM
+========================================= */
+
+#album {
+    flex-direction: column;
+
+    justify-content: flex-start;
+
+    padding: 35px 15px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 40%,
+            #1a3d5d,
+            transparent 60%
+        ),
+        linear-gradient(
+            145deg,
+            #061020,
+            #102a44
+        );
+}
+
+/* Tiêu đề album */
+
+.album-header {
+    text-align: center;
+
+    margin-bottom: 20px;
+}
+
+.album-header h1 {
+    font-size: clamp(32px, 5vw, 48px);
+
+    color: #ffe8b5;
+
+    margin: 8px 0;
+
+    text-shadow:
+        0 0 20px rgba(255, 220, 160, .18);
+}
+
+.album-header > p:last-child {
+    color: #aebed0;
+
+    font-size: 12px;
+}
+
+/* Khu vực ảnh chính */
+
+.album-content {
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 25px;
+
+    width: 100%;
+
+    flex: 1;
+
+    min-height: 0;
+}
+
+/* Khung ảnh */
+
+.main-photo-wrap {
+    text-align: center;
+}
+
+.photo-frame {
+    width: min(330px, 58vw);
+
+    padding: 12px 12px 40px;
+
+    background: #f7f2e8;
+
+    box-shadow:
+        0 15px 60px rgba(0, 0, 0, .5),
+        0 0 30px rgba(255, 235, 190, .08);
+
+    transform: rotate(-2deg);
+
+    transition:
+        transform .5s,
+        box-shadow .5s;
+
+    animation: photoAppear 1s both;
+}
+
+@keyframes photoAppear {
+    from {
+        opacity: 0;
+        transform: translateY(20px) rotate(-5deg) scale(.92);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) rotate(-2deg) scale(1);
+    }
+}
+
+.photo-frame:hover {
+    transform: rotate(0) scale(1.025);
+
+    box-shadow:
+        0 20px 70px rgba(0, 0, 0, .55),
+        0 0 35px rgba(255, 235, 190, .15);
+}
+
+/* Ảnh */
+
+.photo-frame img {
+    display: block;
+
+    width: 100%;
+
+    height: min(40vh, 340px);
+
+    object-fit: cover;
+
+    background: #d9e1e8;
+}
+
+/* Chú thích ảnh */
+
+.photo-caption {
+    color: #37485b;
+
+    font-family: 'Playfair Display', serif;
+
+    font-size: 15px;
+
+    margin-top: 13px;
+}
+
+/* Số ảnh */
+
+.album-number {
+    color: var(--gold);
+
+    margin-top: 17px;
+
+    font-size: 12px;
+
+    letter-spacing: 3px;
+}
+
+/* Nút chuyển ảnh */
+
+.gallery-arrow {
+    width: 43px;
+    height: 43px;
+
+    border: 1px solid rgba(232, 199, 123, .5);
+
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, .07);
+
+    color: #ffe8b5;
+
+    font-size: 28px;
+
+    transition: .3s;
+
+    flex-shrink: 0;
+}
+
+.gallery-arrow:hover {
+    background: var(--gold);
+
+    color: #17283b;
+
+    transform: scale(1.08);
+
+    box-shadow: 0 0 20px rgba(232, 199, 123, .25);
+}
+
+.gallery-arrow:active {
+    transform: scale(.92);
+}
+
+/* =========================================
+   12. ẢNH THU NHỎ
+========================================= */
+
+.thumbnail-gallery {
+    display: flex;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    padding: 12px;
+}
+
+.thumbnail-gallery img {
+    width: 54px;
+    height: 54px;
+
+    object-fit: cover;
+
+    border: 2px solid transparent;
+
+    border-radius: 8px;
+
+    cursor: pointer;
+
+    opacity: .55;
+
+    transition: .3s;
+
+    flex-shrink: 0;
+}
+
+.thumbnail-gallery img:hover {
+    opacity: .9;
+
+    transform: translateY(-3px);
+}
+
+.thumbnail-gallery img.active {
+    border-color: var(--gold);
+
+    opacity: 1;
+
+    transform: translateY(-5px);
+
+    box-shadow: 0 0 15px rgba(232, 199, 123, .3);
+}
+
+/* =========================================
+   13. NÚT XEM LẠI
+========================================= */
+
+.album-actions {
+    margin-top: 12px;
+
+    padding-bottom: 8px;
+}
+
+/* =========================================
+   14. HIỆU ỨNG ÁNH SÁNG TRANG TRÍ
+========================================= */
+
+#greeting::before,
+#album::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 0;
+
+    pointer-events: none;
+
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(255, 218, 145, .08),
+            transparent 20%
+        ),
+        radial-gradient(
+            circle at 85% 75%,
+            rgba(130, 205, 255, .08),
+            transparent 25%
+        );
+}
+
+/* =========================================
+   15. RESPONSIVE - MÁY TÍNH BẢNG
+========================================= */
+
+@media (max-width: 900px) {
+    .login-card {
+        width: min(400px, calc(100vw - 40px));
+    }
+
+    .greeting-card {
+        width: min(620px, calc(100vw - 30px));
+    }
+
+    .album-content {
+        gap: 15px;
+    }
+}
+
+/* =========================================
+   16. RESPONSIVE - ĐIỆN THOẠI
+========================================= */
+
+@media (max-width: 600px) {
+
+    /* Đăng nhập */
+
+    .login-card {
+        padding: 30px 22px 20px;
+    }
+
+    .login-card h1 {
+        font-size: 30px;
+    }
+
+    .avatar-wrap {
+        width: 90px;
+        height: 90px;
+    }
+
+    .snowman-decoration {
+        right: -15px;
+        top: -55px;
+
+        transform: scale(.8);
+    }
+
+    /* Cảnh hội tụ */
+
+    .scene-heading {
+        top: 12%;
+    }
+
+    .scene-heading h1 {
+        font-size: 37px;
+    }
+
+    .scene-heading p {
+        font-size: 9px;
+        letter-spacing: 3px;
+    }
+
+    .scene-bottom {
+        bottom: 5%;
+    }
+
+    /* Thiệp */
+
+    #greeting {
+        padding: 18px 10px;
+    }
+
+    .greeting-card {
+        width: 100%;
+
+        max-height: 92vh;
+
+        padding: 35px 20px;
+    }
+
+    .greeting-card h1 {
+        font-size: 36px;
+    }
+
+    .greeting-message {
+        font-size: 12px;
+        line-height: 1.85;
+    }
+
+    .greeting-message p {
+        margin-bottom: 13px;
+    }
+
+    .greeting-signature {
+        font-size: 19px;
+    }
+
+    /* Album */
+
+    #album {
+        padding: 25px 10px;
+    }
+
+    .album-header {
+        margin-bottom: 10px;
+    }
+
+    .album-header h1 {
+        font-size: 34px;
+    }
+
+    .album-content {
+        gap: 10px;
+    }
+
+    .photo-frame {
+        width: min(260px, 65vw);
+    }
+
+    .photo-frame img {
+        height: 34vh;
+    }
+
+    .gallery-arrow {
+        width: 35px;
+        height: 35px;
+
+        font-size: 24px;
+    }
+
+    .thumbnail-gallery {
+        gap: 7px;
+    }
+
+    .thumbnail-gallery img {
+        width: 43px;
+        height: 43px;
+    }
+}
+
+/* =========================================
+   17. RESPONSIVE - MÀN HÌNH THẤP
+========================================= */
+
+@media (max-height: 700px) {
+
+    .login-card {
+        padding-top: 20px;
+        padding-bottom: 15px;
+    }
+
+    .avatar-wrap {
+        width: 75px;
+        height: 75px;
+
+        margin-bottom: 12px;
+    }
+
+    .login-card h1 {
+        font-size: 29px;
+    }
+
+    .login-description {
+        margin-bottom: 12px;
+    }
+
+    .keypad {
+        gap: 6px;
+    }
+
+    .keypad button {
+        height: 34px;
+    }
+
+    .password-dots {
+        margin-bottom: 14px;
+    }
+
+    .login-footer {
+        margin-top: 12px;
+    }
+
+    .greeting-card {
+        padding-top: 30px;
+        padding-bottom: 30px;
+    }
+}
+
+/* =========================================
+   18. GIẢM CHUYỂN ĐỘNG NẾU NGƯỜI DÙNG YÊU CẦU
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+    }
+}

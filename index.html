@@ -1,0 +1,199 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Món Quà Giáng Sinh</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <canvas id="background"></canvas>
+
+    <!-- MÀN HÌNH ĐĂNG NHẬP -->
+    <section id="login" class="screen active">
+        <div class="login-card">
+
+            <div class="snowman-decoration">
+                <div class="snowman-hat"></div>
+                <div class="snowman-head">
+                    <span class="eye left"></span>
+                    <span class="eye right"></span>
+                    <span class="nose"></span>
+                    <span class="smile">⌣</span>
+                </div>
+                <div class="snowman-body">
+                    <span class="button-dot one"></span>
+                    <span class="button-dot two"></span>
+                    <span class="button-dot three"></span>
+                </div>
+                <div class="snowman-scarf"></div>
+            </div>
+
+            <div class="login-glow"></div>
+
+            <div class="avatar-wrap">
+                <img src="images/6.jpg" alt="Ảnh đại diện" class="avatar">
+            </div>
+
+            <p class="eyebrow">MỘT MÓN QUÀ GIÁNG SINH NHỎ</p>
+            <h1>Món Quà Bí Mật</h1>
+            <p class="login-description">
+                Nhập mật khẩu để khám phá điều bất ngờ dành cho bạn nhé!
+            </p>
+
+            <div class="password-dots" id="passwordDots">
+                <span></span><span></span><span></span><span></span>
+            </div>
+
+            <div class="keypad">
+                <button data-number="1">1</button>
+                <button data-number="2">2</button>
+                <button data-number="3">3</button>
+                <button data-number="4">4</button>
+                <button data-number="5">5</button>
+                <button data-number="6">6</button>
+                <button data-number="7">7</button>
+                <button data-number="8">8</button>
+                <button data-number="9">9</button>
+                <button id="clear">XÓA</button>
+                <button data-number="0">0</button>
+                <button id="delete">⌫</button>
+            </div>
+
+            <p id="error" class="error"></p>
+
+            <button id="unlock" class="primary-button">
+                MỞ MÓN QUÀ ✦
+            </button>
+
+            <p class="login-footer">Được tạo bằng tất cả sự yêu thương ♥</p>
+        </div>
+    </section>
+
+    <!-- CẢNH ÁNH SÁNG HỘI TỤ -->
+    <section id="christmas" class="screen">
+        <canvas id="sceneCanvas"></canvas>
+
+        <div class="scene-heading">
+            <p>ĐÊM GIÁNG SINH KỲ DIỆU</p>
+            <h1>Điều Kỳ Diệu</h1>
+            <span>Một điều bất ngờ đang dần xuất hiện...</span>
+        </div>
+
+        <div class="scene-bottom">
+            <p>Hãy cùng khám phá món quà nhé!</p>
+            <button id="continue" class="primary-button">
+                TIẾP TỤC ✦
+            </button>
+        </div>
+    </section>
+
+    <!-- THIỆP GIÁNG SINH -->
+    <section id="greeting" class="screen">
+        <div class="greeting-stars">✦　✧　✦</div>
+
+        <div class="greeting-card">
+            <div class="card-decoration">❄</div>
+
+            <p class="eyebrow">GỬI ĐẾN BẠN MỘT LỜI NHẮN NHỎ</p>
+
+            <h1>Chúc Mừng Giáng Sinh</h1>
+
+            <div class="gold-line"></div>
+
+            <div class="greeting-message">
+                <p>
+                    Giáng Sinh lại đến rồi, chúc bạn có một mùa Noel thật
+                    ấm áp, bình an và ngập tràn niềm vui.
+                </p>
+
+                <p>
+                    Mong rằng những điều tốt đẹp nhất sẽ luôn tìm đến bạn.
+                    Chúc bạn luôn xinh đẹp, vui vẻ, mạnh mẽ, gặp nhiều may mắn
+                    và luôn có thật nhiều lý do để mỉm cười mỗi ngày.
+                </p>
+
+                <p>
+                    Hy vọng những ngày sắp tới của bạn sẽ thật rực rỡ,
+                    những dự định đều thuận lợi, những mong muốn đều
+                    từng bước trở thành hiện thực.
+                </p>
+
+                <p>
+                    Và dù cuộc sống đôi khi có bận rộn hay mệt mỏi đến đâu,
+                    mong bạn vẫn luôn giữ được sự đáng yêu, ấm áp và nụ cười
+                    đặc biệt của mình nhé.
+                </p>
+
+                <p class="apology">
+                    À, có một điều mình muốn nói nữa...
+                    Mình thật sự xin lỗi vì hôm Giáng Sinh này không thể
+                    đi chơi cùng bạn được. Mình cũng muốn được cùng bạn
+                    tận hưởng không khí Noel, đi dạo dưới những ánh đèn,
+                    ngắm phố phường trang trí và lưu lại thêm vài kỷ niệm
+                    thật đẹp. Tiếc là lần này mình không thể ở bên cạnh bạn
+                    như mong muốn.
+                </p>
+
+                <p>
+                    Dù không thể cùng nhau đi chơi vào ngày hôm ấy,
+                    mình vẫn mong món quà nhỏ này có thể mang đến cho bạn
+                    một chút niềm vui và khiến ngày Giáng Sinh của bạn
+                    trở nên đặc biệt hơn một chút.
+                </p>
+
+                <p>
+                    Cảm ơn bạn vì đã xuất hiện và trở thành một phần
+                    đáng yêu trong những kỷ niệm của mình.
+                    Chúc bạn một mùa Giáng Sinh thật hạnh phúc nhé!
+                </p>
+            </div>
+
+            <div class="greeting-signature">
+                Gửi đến bạn thật nhiều yêu thương <span>♥</span>
+            </div>
+
+            <button id="openAlbum" class="primary-button">
+                XEM ALBUM KỶ NIỆM ✦
+            </button>
+        </div>
+    </section>
+
+    <!-- ALBUM KỶ NIỆM -->
+    <section id="album" class="screen">
+
+        <div class="album-header">
+            <p class="eyebrow">NHỮNG KHOẢNH KHẮC ĐÁNG NHỚ</p>
+            <h1>Album Kỷ Niệm</h1>
+            <p>Mỗi bức ảnh là một câu chuyện nhỏ ♥</p>
+        </div>
+
+        <div class="album-content">
+            <button id="prevPhoto" class="gallery-arrow">‹</button>
+
+            <div class="main-photo-wrap">
+                <div class="photo-frame">
+                    <img id="mainPhoto" src="images/1.jpg" alt="Kỷ niệm">
+                    <div class="photo-caption">Một kỷ niệm thật đẹp ♡</div>
+                </div>
+
+                <p class="album-number" id="albumNumber">01 / 08</p>
+            </div>
+
+            <button id="nextPhoto" class="gallery-arrow">›</button>
+        </div>
+
+        <div id="gallery" class="thumbnail-gallery"></div>
+
+        <div class="album-actions">
+            <button id="replay" class="primary-button">
+                XEM LẠI TỪ ĐẦU ↻
+            </button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
